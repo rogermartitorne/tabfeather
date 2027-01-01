@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Time log</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: light-dark(#f9f9f9, #0b0b0b);
+    --surface: light-dark(#ffffff, #191919);
+    --ink: light-dark(#191919, #efefef);
+    --muted: light-dark(#666666, #9c9c9c);
+    --line: light-dark(#e7e7e7, #303030);
+    --axis: light-dark(#c2c2c2, #474747);
+    --bar: light-dark(#257de0, #338ced);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 14px/1.45 system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  h1 { font-size: 18px; margin: 0 auto 0 0; }
+  h2 { font-size: 14px; margin: 0; }
+  button { font: inherit; color: inherit; background: none; border: 1px solid var(--line); border-radius: 6px; padding: 5px 11px; cursor: pointer; }
+  button:hover:not(:disabled) { background: var(--line); }
+  button:disabled { opacity: .4; cursor: default; }
+  :focus-visible { outline: 2px solid var(--bar); outline-offset: 2px; }
+  .total { font-size: 48px; font-weight: 600; line-height: 1.1; margin-top: 28px; }
+  .muted { color: var(--muted); }
+  section { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-top: 20px; }
+
+  #days { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 12px; }
+  #days button { display: flex; flex-direction: column; align-items: center; border: 0; padding: 6px 0; }
+  .column { height: 130px; width: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-bottom: 1px solid var(--axis); font-size: 12px; }
+  .column i { width: 24px; margin-top: 4px; background: var(--bar); border-radius: 4px 4px 0 0; }
+  #days.picked button:not([aria-pressed="true"]) i { opacity: .3; }
+  #days button[aria-pressed="true"] .label { font-weight: 600; color: var(--ink); }
+  .label { margin-top: 6px; color: var(--muted); font-size: 12px; }
+
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) 200px 80px; gap: 14px; align-items: center; padding: 8px 0; }
+  .row + .row, .row + details, details + .row { border-top: 1px solid var(--line); }
+  .name { overflow-wrap: anywhere; }
+  .name a { color: inherit; }
+  .time { text-align: right; font-variant-numeric: tabular-nums; }
+  .track i { display: block; height: 8px; min-width: 2px; background: var(--bar); border-radius: 0 4px 4px 0; }
+  summary { cursor: pointer; list-style: none; }
+  summary .name::after { content: " ▸"; color: var(--muted); }
+  details[open] summary .name::after { content: " ▾"; }
+  .channels { padding-left: 18px; margin-bottom: 8px; border-left: 2px solid var(--line); }
+  .channels .row { padding: 5px 0; border: 0; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="range"></h1>
+    <button id="prev" aria-label="Previous week">←</button>
+    <button id="today">This week</button>
+    <button id="next" aria-label="Next week">→</button>
+  </header>
+  <div class="total" id="total"></div>
+  <div class="muted" id="compare"></div>
+  <section>
+    <h2>Time per day <span class="muted">(click a day to see only that day)</span></h2>
+    <div id="days"></div>
+  </section>
+  <section>
+    <h2 id="sites-title"></h2>
+    <div id="sites"></div>
+  </section>
+</main>
+<script type="module" src="report.js"></script>
+</body>
+</html>

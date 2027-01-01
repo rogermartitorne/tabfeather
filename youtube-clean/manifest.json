@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube clean",
+  "version": "1.1.0",
+  "description": "Hides Shorts, Playables, recommendations and promos on YouTube.",
+  "minimum_chrome_version": "116",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "permissions": ["storage"],
+  "content_scripts": [{
+    "matches": ["https://www.youtube.com/*"],
+    "css": ["clean.css"],
+    "js": ["content.js"],
+    "run_at": "document_start"
+  }],
+  "action": { "default_popup": "popup.html", "default_title": "YouTube clean" }
+}

@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { settle, emptyDay, siteOf, dayKey } from '../time-log/tracker.js';
+const S = 10_000;
+const run = (o) => { const d = emptyDay(); settle({ last: 0, idle: 'active', front: null, playing: {}, ...o }, o.now ?? S, d); return d; };
+const vid = (id, visible = true, at = 5000) => ({ id, name: id, visible, at });
+const yt = { site: 'youtube.com', audible: true };
+test('front site', () => { const d = run({ front: { site: 'a.com' } }); assert.equal(d.sites['a.com'], S); assert.equal(d.total, S); });
+test('brave not focused', () => assert.deepEqual(run({}), emptyDay()));
+test('idle silent / idle audible / locked', () => {
+  assert.equal(run({ idle: 'idle', front: { site: 'a.com' } }).total, 0);
+  assert.equal(run({ idle: 'idle', front: { site: 'a.com', audible: true } }).total, S);
+  assert.deepEqual(run({ idle: 'locked', front: yt, playing: { 1: vid('A') } }), emptyDay());
+});
+test('sleep gap dropped', () => assert.equal(run({ now: 3_600_000, front: { site: 'a.com' } }).total, 0));
+test('youtube in front counted once', () => { const d = run({ front: yt, playing: { 1: vid('A') } }); assert.equal(d.sites['youtube.com'], S); assert.equal(d.channels.A.watched, S); assert.equal(d.total, S); });
+test('second screen: both sites, total once', () => { const d = run({ front: { site: 'tv.com' }, playing: { 1: vid('A') } }); assert.equal(d.sites['tv.com'], S); assert.equal(d.sites['youtube.com'], S); assert.equal(d.total, S); });
+test('hidden is background only', () => { const d = run({ front: { site: 'x.com' }, playing: { 1: vid('A', false) } }); assert.equal(d.channels.A.background, S); assert.equal(d.channels.A.watched, 0); assert.equal(d.sites['youtube.com'], undefined); });
+test('stale report ignored', () => assert.deepEqual(run({ now: 30_000, playing: { 1: vid('A', true, 0) } }), emptyDay()));
+test('three videos same channel merge', () => { const d = emptyDay(); for (let i = 0; i < 3; i++) settle({ last: i * S, idle: 'active', front: yt, playing: { 1: vid('A', true, i * S) } }, (i + 1) * S, d); assert.equal(d.channels.A.watched, 3 * S); assert.equal(Object.keys(d.channels).length, 1); });
+test('siteOf', () => { assert.equal(siteOf('https://www.youtube.com/x'), 'youtube.com'); assert.equal(siteOf('brave://settings'), null); assert.equal(siteOf(undefined), null); });
+test('dayKey local', () => assert.equal(dayKey(new Date(2027, 0, 1, 0, 5)), 'day:2027-01-01'));

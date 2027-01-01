@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Volume + PiP</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { width: 230px; margin: 0; padding: 14px; font: 13px system-ui, sans-serif; }
+  .row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  output { font-weight: 600; }
+  input { width: 100%; margin: 0 0 12px; }
+  button { width: 100%; padding: 7px; font: inherit; cursor: pointer; }
+  button + button { margin-top: 6px; }
+  #status { margin: 8px 0 0; }
+  #status:empty { display: none; }
+</style>
+</head>
+<body>
+  <div class="row"><label for="volume">Volume</label><output id="level" for="volume">100%</output></div>
+  <input id="volume" type="range" min="0" max="500" step="10" value="100">
+  <button id="reset">Reset to 100%</button>
+  <button id="pip">Picture in picture</button>
+  <p id="status" role="status"></p>
+  <script src="popup.js"></script>
+</body>
+</html>
