@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <clipPath id="vane"><path d="M64 2C98 24 100 72 64 104C28 72 30 24 64 2z"/></clipPath>
+  </defs>
+  <g transform="rotate(40 64 64)">
+    <g clip-path="url(#vane)">
+      <path fill="#7a5cf0" d="M0-40h128v50L64 36 0 10z"/>
+      <path fill="#00a08a" d="M0 15l64 26 64-26v17L64 58 0 32z"/>
+      <path fill="#e8652e" d="M0 37l64 26 64-26v17L64 80 0 54z"/>
+      <path fill="#338ced" d="M0 59l64 26 64-26v60H0z"/>
+    </g>
+    <path d="M64 92v32" stroke="#338ced" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>

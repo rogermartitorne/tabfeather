@@ -4,19 +4,22 @@
 <meta charset="utf-8">
 <title>Volume + PiP</title>
 <style>
-  :root { color-scheme: light dark; }
-  body { width: 230px; margin: 0; padding: 14px; font: 13px system-ui, sans-serif; }
-  .row { display: flex; justify-content: space-between; margin-bottom: 6px; }
-  output { font-weight: 600; }
-  input { width: 100%; margin: 0 0 12px; }
-  button { width: 100%; padding: 7px; font: inherit; cursor: pointer; }
+  :root { color-scheme: light dark; --accent: #d9541e; --line: light-dark(#e7e7e7, #303030); }
+  body { width: 250px; margin: 0; padding: 14px 16px 16px; background: light-dark(#ffffff, #191919); color: light-dark(#191919, #efefef); font: 13px system-ui, sans-serif; box-sizing: border-box; }
+  header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  h1 { font-size: 14px; margin: 0 auto 0 0; }
+  output { font-size: 20px; font-weight: 600; }
+  input { width: 100%; margin: 0 0 14px; accent-color: var(--accent); cursor: pointer; }
+  button { width: 100%; padding: 7px; font: inherit; color: inherit; background: none; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  button:hover { background: var(--line); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   button + button { margin-top: 6px; }
-  #status { margin: 8px 0 0; }
+  #status { margin: 10px 0 0; }
   #status:empty { display: none; }
 </style>
 </head>
 <body>
-  <div class="row"><label for="volume">Volume</label><output id="level" for="volume">100%</output></div>
+  <header><img src="icons/48.png" width="22" height="22" alt=""><h1><label for="volume">Volume</label></h1><output id="level" for="volume">100%</output></header>
   <input id="volume" type="range" min="0" max="500" step="10" value="100">
   <button id="reset">Reset to 100%</button>
   <button id="pip">Picture in picture</button>

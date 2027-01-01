@@ -4,21 +4,27 @@
 <meta charset="utf-8">
 <title>YouTube clean</title>
 <style>
-  :root { color-scheme: light dark; }
-  body { width: 220px; margin: 0; padding: 12px 14px; font: 13px system-ui, sans-serif; }
-  p { margin: 0 0 8px; font-weight: 600; }
-  label { display: flex; gap: 8px; align-items: center; padding: 4px 0; cursor: pointer; }
+  :root { color-scheme: light dark; --accent: #00806f; --line: light-dark(#e7e7e7, #303030); }
+  body { width: 250px; margin: 0; padding: 14px 16px; background: light-dark(#ffffff, #191919); color: light-dark(#191919, #efefef); font: 13px system-ui, sans-serif; }
+  header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  h1 { font-size: 14px; margin: 0; }
+  label { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); cursor: pointer; }
+  input { appearance: none; position: relative; width: 32px; height: 18px; margin: 0; border-radius: 9px; background: light-dark(#8a8a8a, #6a6a6a); cursor: pointer; transition: background .15s; }
+  input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: left .15s; }
+  input:checked { background: var(--accent); }
+  input:checked::after { left: 16px; }
+  input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
 </head>
 <body>
-  <p>Hide on YouTube</p>
-  <label><input type="checkbox" name="shorts"> Shorts</label>
-  <label><input type="checkbox" name="playables"> Playables (Jugables)</label>
-  <label><input type="checkbox" name="related"> Suggested videos</label>
-  <label><input type="checkbox" name="endscreen"> End screen suggestions</label>
-  <label><input type="checkbox" name="promos"> Merch and promos</label>
-  <label><input type="checkbox" name="home"> Home page feed</label>
-  <label><input type="checkbox" name="comments"> Comments</label>
+  <header><img src="icons/48.png" width="22" height="22" alt=""><h1>Hide on YouTube</h1></header>
+  <label>Shorts <input type="checkbox" role="switch" name="shorts"></label>
+  <label>Playables (games) <input type="checkbox" role="switch" name="playables"></label>
+  <label>Suggested videos <input type="checkbox" role="switch" name="related"></label>
+  <label>End screen suggestions <input type="checkbox" role="switch" name="endscreen"></label>
+  <label>Merch and promos <input type="checkbox" role="switch" name="promos"></label>
+  <label>Home page feed <input type="checkbox" role="switch" name="home"></label>
+  <label>Comments <input type="checkbox" role="switch" name="comments"></label>
   <script src="popup.js"></script>
 </body>
 </html>

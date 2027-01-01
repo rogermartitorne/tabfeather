@@ -1,58 +1,58 @@
-# My lightweight browser extensions
+<div align="center">
 
-Small extensions I made for my own daily browsing, for Brave, Chrome and other Chromium browsers. Plain JavaScript, no build step, no dependencies. None of them sends any data anywhere.
+<img src="docs/logo.svg" width="88" alt="">
 
-| | Extension | What it does |
+# tabfeather
+
+**Four featherweight extensions for a calmer browser. Under 60 KB of code in total.**
+
+Know where your time goes, quiet YouTube down, turn up a video, and tidy your tabs.
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-257de0)](LICENSE)
+![Manifest V3](https://img.shields.io/badge/manifest-V3-257de0)
+![No dependencies](https://img.shields.io/badge/dependencies-0-257de0)
+![For Brave, Chrome and other Chromium browsers](https://img.shields.io/badge/for-Brave%20%7C%20Chrome%20%7C%20Chromium-257de0)
+
+[**Download**](https://github.com/rogermartitorne/tabfeather/archive/refs/heads/main.zip) · [**How to install**](#get-started)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.png">
+  <img src="docs/hero-light.png" width="720" alt="The weekly report of Time log, next to the panels of YouTube clean and Volume + PiP">
+</picture>
+
+</div>
+
+I made these for my own daily browsing. Each one does one job, stays out of the way, and works
+without the others. Take one or take all four.
+
+| | | |
+|:-:|---|---|
+| <img src="time-log/icons/128.png" width="40" alt=""> | [**Time log**](#time-log) | Time on every site and every YouTube channel, with limits if you want them |
+| <img src="youtube-clean/icons/128.png" width="40" alt=""> | [**YouTube clean**](#youtube-clean) | YouTube without Shorts, games, suggestions and promos |
+| <img src="volume-pip/icons/128.png" width="40" alt=""> | [**Volume + PiP**](#volume--pip) | Any tab at up to 500% volume, and its video in a floating window |
+| <img src="tab-tidy/icons/128.png" width="40" alt=""> | [**Tab tidy**](#tab-tidy) | One click closes duplicate tabs and groups the rest |
+
+## Light
+
+| | Code | Runs |
 |---|---|---|
-| <img src="time-log/icons/128.png" width="48" alt=""> | [Time log](#time-log) | Time spent on each site, and on each YouTube channel, week by week, with optional limits |
-| <img src="youtube-clean/icons/128.png" width="48" alt=""> | [YouTube clean](#youtube-clean) | Hides Shorts, Playables, suggestions and promos on YouTube |
-| <img src="volume-pip/icons/128.png" width="48" alt=""> | [Volume + PiP](#volume--pip) | Boosts a tab's volume up to 500% and pops out its video |
-| <img src="tab-tidy/icons/128.png" width="48" alt=""> | [Tab tidy](#tab-tidy) | Closes duplicate tabs and groups the rest by site |
+| **Time log** | 35 KB | when you switch tabs or windows, every 30 seconds, and while YouTube is open |
+| **YouTube clean** | 5 KB | on YouTube only |
+| **Volume + PiP** | 7 KB | only after you click it |
+| **Tab tidy** | 2 KB | only when you click it |
 
-## Install
+Plain JavaScript and CSS. No framework, no build step, no dependencies: the code you read here is the
+code that runs.
 
-1. Download this repository (**Code → Download ZIP**) and unzip it somewhere permanent.
-2. Open `brave://extensions` (or `chrome://extensions`) and turn on **Developer mode**.
-3. Click **Load unpacked** and choose the folder of the extension you want, for example `time-log`.
+## Private
 
-Time log needs Chromium 120 or newer, the others 116. After installing Time log or YouTube clean, refresh any YouTube tabs that are already open.
+- No accounts, no analytics, no servers. None of the extensions makes any network request.
+- Time log saves the site, such as `github.com`, and the name of the YouTube channel. Full addresses
+  and page titles are never saved.
+- Everything stays in your browser. Removing an extension deletes its data.
 
-## Time log
-
-Click the icon to open the weekly report.
-
-![Weekly report with sample data](docs/time-log.png)
-
-- **Sites** count while their tab is in front and the browser is the window in use. Counting stops after 2 minutes without mouse or keyboard input, unless the tab is playing sound, and whenever the computer is locked or asleep.
-- **YouTube channels** count only while a video is playing. Ads, paused videos and browsing are listed separately.
-- A YouTube video that is visible on a second screen counts too. The day's total never counts the same minute twice.
-- YouTube playing in a hidden tab is shown as background time and is not part of the totals.
-
-### Limits
-
-The **Limits** button in the report opens optional limits. None are set at first.
-
-![Limits page with sample data](docs/limits.png)
-
-- Give a site or a YouTube channel any number of daily limits and blocked hours, each for the weekdays you pick: 30 minutes on weekdays and an hour at the weekend, for example. A limit on a site also covers its subdomains.
-- Once a limit is reached, the page is replaced by a notice. This can take up to about 30 seconds. You choose how much extra time a limit allows once a day, or none.
-- Channels on the always-allowed list don't use up YouTube's limit and aren't blocked by it. While that list has any channel, browsing YouTube stays possible after the limit, and only videos from other channels are blocked.
-
-The history is kept in the browser's local storage. Removing the extension deletes it.
-
-## YouTube clean
-
-Each item has its own switch in the popup: Shorts, Playables, suggested videos, end screen suggestions, merch and promos, the home page feed, and comments. The last two are off by default.
-
-## Volume + PiP
-
-Runs only when you click it. The volume goes from 0 to 500% for the current tab; loud settings can distort the sound and hurt your ears, so go up slowly.
-
-## Tab tidy
-
-One click tidies the current window. Duplicates must have exactly the same address. Pinned tabs, tabs playing sound, and groups you made yourself are left alone.
-
-## Permissions
+<details>
+<summary>What each permission is for</summary>
 
 | Extension | Permission | Why |
 |---|---|---|
@@ -61,13 +61,118 @@ One click tidies the current window. Duplicates must have exactly the same addre
 | Volume + PiP | `activeTab`, `scripting`, `tabCapture`, `offscreen` | Change the clicked tab's sound and pop out its video |
 | Tab tidy | `tabs`, `tabGroups` | Find duplicates and make groups |
 
-## Tests
+</details>
 
-The counting and limit rules of Time log have tests. With Node.js 22 or newer:
+## Get started
+
+1. [Download the ZIP](https://github.com/rogermartitorne/tabfeather/archive/refs/heads/main.zip)
+   and unzip it where you want to keep it. The browser runs the extensions from that folder.
+2. Open `brave://extensions` or `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and choose the folder of one extension, such as `time-log`. Repeat for each
+   one you want.
+4. Refresh any YouTube tabs that are already open.
+
+Tested with Brave. Time log needs Chromium 120 or later, the others 116.
+
+## Time log
+
+**See where the week went.** Click the icon for a report by day, by site and by YouTube channel.
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/time-log-dark.png">
+  <img src="docs/time-log-light.png" width="620" alt="The weekly report: total time, a chart of time per day, and a list of sites with YouTube split by channel">
+</picture>
+</div>
+
+- **Honest numbers.** Time stops after two minutes without input, and when the computer is locked or
+  asleep. A tab that is playing sound still counts.
+- **YouTube by channel.** Only while a video is playing. Ads, pauses and browsing are listed apart.
+- **Second screens included.** A YouTube video you can see counts while you work elsewhere. The day's total
+  never counts the same minute twice.
+- **Background listening** on YouTube is shown separately and stays out of the totals.
+
+### Limits
+
+**Then do something about it.** No limits are set until you add one.
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/limits-dark.png">
+  <img src="docs/limits-light.png" width="620" alt="The limits page: daily minutes and blocked hours for a site and a YouTube channel, each with its own days">
+</picture>
+</div>
+
+- **Your schedule.** Minutes a day and blocked hours, as many as you like, each for the days you pick.
+- **Sites or single channels.** A limit on a site also covers its subdomains.
+- **Always-allowed channels.** They don't use up YouTube's limit. With any on the list, you can still
+  browse YouTube after the limit, and only videos from other channels are blocked.
+- **As strict as you want.** Allow yourself some extra time once a day, or none.
+
+A limit can take up to about 30 seconds to act. The page is replaced by a notice, so save what you are typing.
+
+## YouTube clean
+
+**Just the video you came for.** Every part has its own switch, and the home page feed and comments
+stay until you hide them.
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/youtube-clean-dark.png">
+  <img src="docs/youtube-clean-light.png" width="290" alt="Switches for Shorts, Playables, suggested videos, end screen suggestions, merch and promos, the home page feed and comments">
+</picture>
+</div>
+
+## Volume + PiP
+
+**For the video that is too quiet.** Set the current tab from 0 to 500%, or pop its video out into a
+floating window. Go up slowly: loud settings can distort the sound and hurt your ears.
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/volume-pip-dark.png">
+  <img src="docs/volume-pip-light.png" width="260" alt="A volume slider at 180%, with buttons to reset it and to start picture in picture">
+</picture>
+</div>
+
+## Tab tidy
+
+**One click, tidy window.** Duplicates close, and sites with two or more tabs become a group.
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/tab-tidy-dark.png">
+  <img src="docs/tab-tidy-light.png" width="700" alt="Illustration: eight mixed tabs become six, grouped by site">
+</picture>
+</div>
+
+Only tabs with exactly the same address count as duplicates. Pinned tabs, tabs playing sound and groups you
+made yourself are left alone.
+
+<div align="center"><sub>Screenshots use sample data. The Tab tidy picture is an illustration.</sub></div>
+
+## How it works
+
+| File | What it does |
+|---|---|
+| [`tracker.js`](time-log/tracker.js) | The rules for what counts as time |
+| [`limits.js`](time-log/limits.js) | The rules for when a page is blocked |
+| [`background.js`](time-log/background.js) | Watches tabs, windows and idle time, and applies both |
+| [`youtube-player.js`](time-log/youtube-player.js) | Asks YouTube's player which channel is playing |
+| [`clean.css`](youtube-clean/clean.css) | Everything YouTube clean hides |
+| [`audio.js`](volume-pip/audio.js) | Changes the volume of a tab |
+| [`background.js`](tab-tidy/background.js) | All of Tab tidy |
+
+The counting and limit rules have tests. With Node.js 22 or later:
 
 ```
 node --test tests/time-log.test.mjs tests/limits.test.mjs
 ```
+
+Something off? [Open an issue](https://github.com/rogermartitorne/tabfeather/issues).
+
+Want the same for your whole PC? See [pctime](https://github.com/rogermartitorne/pctime), a tiny time
+tracker for Windows.
 
 ## License
 

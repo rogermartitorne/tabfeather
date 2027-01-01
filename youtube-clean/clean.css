@@ -11,7 +11,7 @@
   yt-tab-shape[tab-title="Shorts"]
 ) { display: none !important; }
 
-/* Playables ("Jugables"): home page shelf and menu entry; youtube.com/playables itself still works */
+/* Playables, YouTube's games: home page shelf and menu entry; youtube.com/playables itself still works */
 [ytclean-playables] :is(
   ytd-browse[page-subtype="home"] ytd-rich-section-renderer:has(mini-game-card-view-model, a[href^="/playables"]),
   ytd-browse[page-subtype="home"] ytd-rich-item-renderer:has(mini-game-card-view-model),
