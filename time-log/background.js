@@ -1,4 +1,5 @@
-import { YOUTUBE, dayKey, emptyDay, settle, siteOf } from './tracker.js';
+import { PLAYING_EXPIRES, YOUTUBE, dayKey, emptyDay, settle, siteOf } from './tracker.js';
+import { blockedBy, upgrade } from './limits.js';
 
 const IDLE_SECONDS = 120;
 
@@ -6,7 +7,34 @@ async function frontTab() {
   const win = await chrome.windows.getLastFocused().catch(() => null);
   if (!win?.focused) return null;
   const [tab] = await chrome.tabs.query({ active: true, windowId: win.id });
-  return tab ? { site: siteOf(tab.url), audible: Boolean(tab.audible) } : null;
+  return tab ? { tabId: tab.id, url: tab.url, site: siteOf(tab.url), audible: Boolean(tab.audible) } : null;
+}
+
+// Swaps a page for blocked.html once its limit is reached. Only looks at what is
+// being counted: the front tab, and YouTube videos playing in view.
+async function enforce({ front, playing }, now) {
+  const key = dayKey(now);
+  const { limits = [], allowed = [], snoozed = {}, [key]: day = emptyDay() } =
+    await chrome.storage.local.get(['limits', 'allowed', 'snoozed', key]);
+  if (!limits.some((rule) => rule.on)) return;
+
+  const places = new Map();
+  if (front?.site) places.set(front.tabId, { url: front.url, site: front.site, channel: null });
+  for (const [id, video] of Object.entries(playing)) {
+    const tabId = Number(id);
+    if (!video.visible || !video.settled || now - video.at > PLAYING_EXPIRES) continue;
+    const tab = await chrome.tabs.get(tabId).catch(() => null);
+    if (siteOf(tab?.url) === YOUTUBE) places.set(tabId, { url: tab.url, site: YOUTUBE, channel: video.id });
+  }
+  const allowedIds = allowed.map((channel) => channel.id);
+  for (const [tabId, place] of places) {
+    const block = blockedBy(limits.map(upgrade), place, day, now, allowedIds, snoozed);
+    if (!block) continue;
+    const details = new URLSearchParams({
+      rule: block.rule.id, until: block.until || '', minutes: block.minutes || '', url: place.url,
+    });
+    await chrome.tabs.update(tabId, { url: chrome.runtime.getURL(`blocked.html#${details}`) }).catch(() => {});
+  }
 }
 
 // On every event: first book the time since the last one under the old situation,
@@ -27,6 +55,7 @@ function update(change) {
     state.front = await frontTab();
     state.idle = await chrome.idle.queryState(IDLE_SECONDS);
     await chrome.storage.session.set({ state });
+    await enforce(state, now);
   }).catch(console.error);
   return queue;
 }
@@ -37,9 +66,13 @@ chrome.windows.onFocusChanged.addListener(() => update());
 chrome.tabs.onActivated.addListener(() => update());
 chrome.tabs.onRemoved.addListener((tabId) => update((playing) => { delete playing[tabId]; }));
 chrome.tabs.onUpdated.addListener((tabId, info) => {
-  if (info.url === undefined && info.audible === undefined) return;
+  // "loading" without a new address is a reload.
+  if (info.url === undefined && info.audible === undefined && info.status !== 'loading') return;
   update((playing) => {
-    if (info.url && siteOf(info.url) !== YOUTUBE) delete playing[tabId];
+    if (!info.url || !playing[tabId]) return;
+    if (siteOf(info.url) !== YOUTUBE) delete playing[tabId];
+    // Another video is loading: don't block it for the previous one's channel.
+    else playing[tabId].settled = false;
   });
 });
 chrome.runtime.onMessage.addListener((video, sender) => {
@@ -48,6 +81,11 @@ chrome.runtime.onMessage.addListener((video, sender) => {
     if (video) playing[sender.tab.id] = { ...video, at: now };
     else delete playing[sender.tab.id];
   });
+});
+
+// Changed limits apply at once.
+chrome.storage.local.onChanged.addListener((changes) => {
+  if (changes.limits || changes.allowed) update();
 });
 
 chrome.alarms.onAlarm.addListener(() => update());

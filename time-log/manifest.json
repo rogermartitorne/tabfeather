@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Time log",
-  "version": "1.0.0",
-  "description": "Time spent on each site, and on each YouTube channel, week by week. Stays on this computer.",
+  "version": "1.2.0",
+  "description": "Time spent on each site, and on each YouTube channel, week by week, with optional limits. Stays on this computer.",
   "minimum_chrome_version": "120",
   "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
   "permissions": ["tabs", "storage", "alarms", "idle"],

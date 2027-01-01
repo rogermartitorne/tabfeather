@@ -1,23 +1,9 @@
 import { YOUTUBE, dayKey, emptyDay } from './tracker.js';
+import { $, duration, el } from './page.js';
 
-const $ = (id) => document.getElementById(id);
 let weekOffset = 0; // 0 is this week, -1 the week before.
 let picked = null; // Index of the clicked day, or null for the whole week.
 let youtubeOpen = true;
-
-function el(tag, className, ...children) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  node.append(...children);
-  return node;
-}
-
-function duration(ms) {
-  const seconds = Math.round(ms / 1000);
-  if (seconds < 60) return `${seconds}s`;
-  const minutes = Math.round(seconds / 60);
-  return minutes < 60 ? `${minutes}m` : `${Math.floor(minutes / 60)}h ${minutes % 60}m`;
-}
 
 // Monday to Sunday.
 function weekDates(offset) {

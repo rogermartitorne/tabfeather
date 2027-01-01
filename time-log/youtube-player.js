@@ -9,10 +9,14 @@
       if (player.classList.contains('ad-showing')) continue;
       const details = player.getPlayerResponse?.()?.videoDetails;
       if (!details?.channelId || details.videoId !== player.getVideoData?.()?.video_id) continue;
+      // While switching videos, the address can already be the next one.
+      const inAddress = location.pathname === '/watch' ? new URLSearchParams(location.search).get('v')
+        : location.pathname.match(/^\/shorts\/([^/]+)/)?.[1];
       const poppedOut = document.pictureInPictureElement || window.documentPictureInPicture?.window;
       return {
         id: details.channelId,
         name: details.author,
+        settled: !inAddress || inAddress === details.videoId,
         visible: document.visibilityState === 'visible' || Boolean(poppedOut),
       };
     }

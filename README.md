@@ -4,7 +4,7 @@ Small extensions I made for my own daily browsing, for Brave, Chrome and other C
 
 | | Extension | What it does |
 |---|---|---|
-| <img src="time-log/icons/128.png" width="48" alt=""> | [Time log](#time-log) | Time spent on each site, and on each YouTube channel, week by week |
+| <img src="time-log/icons/128.png" width="48" alt=""> | [Time log](#time-log) | Time spent on each site, and on each YouTube channel, week by week, with optional limits |
 | <img src="youtube-clean/icons/128.png" width="48" alt=""> | [YouTube clean](#youtube-clean) | Hides Shorts, Playables, suggestions and promos on YouTube |
 | <img src="volume-pip/icons/128.png" width="48" alt=""> | [Volume + PiP](#volume--pip) | Boosts a tab's volume up to 500% and pops out its video |
 | <img src="tab-tidy/icons/128.png" width="48" alt=""> | [Tab tidy](#tab-tidy) | Closes duplicate tabs and groups the rest by site |
@@ -27,6 +27,16 @@ Click the icon to open the weekly report.
 - **YouTube channels** count only while a video is playing. Ads, paused videos and browsing are listed separately.
 - A YouTube video that is visible on a second screen counts too. The day's total never counts the same minute twice.
 - YouTube playing in a hidden tab is shown as background time and is not part of the totals.
+
+### Limits
+
+The **Limits** button in the report opens optional limits. None are set at first.
+
+![Limits page with sample data](docs/limits.png)
+
+- Give a site or a YouTube channel any number of daily limits and blocked hours, each for the weekdays you pick: 30 minutes on weekdays and an hour at the weekend, for example. A limit on a site also covers its subdomains.
+- Once a limit is reached, the page is replaced by a notice. This can take up to about 30 seconds. You choose how much extra time a limit allows once a day, or none.
+- Channels on the always-allowed list don't use up YouTube's limit and aren't blocked by it. While that list has any channel, browsing YouTube stays possible after the limit, and only videos from other channels are blocked.
 
 The history is kept in the browser's local storage. Removing the extension deletes it.
 
@@ -53,10 +63,10 @@ One click tidies the current window. Duplicates must have exactly the same addre
 
 ## Tests
 
-The counting rules of Time log have tests. With Node.js 22 or newer:
+The counting and limit rules of Time log have tests. With Node.js 22 or newer:
 
 ```
-node --test tests/time-log.test.mjs
+node --test tests/time-log.test.mjs tests/limits.test.mjs
 ```
 
 ## License

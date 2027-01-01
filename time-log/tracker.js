@@ -1,7 +1,7 @@
 // The counting rules, kept free of browser calls so they can be tested alone.
 export const YOUTUBE = 'youtube.com';
 const MAX_GAP = 90_000; // Checks run every 30 s, so a longer gap means the computer slept.
-const PLAYING_EXPIRES = 15_000; // YouTube tabs report every 5 s while playing.
+export const PLAYING_EXPIRES = 15_000; // YouTube tabs report every 5 s while playing.
 
 export function siteOf(url) {
   return /^https?:/.test(url || '') ? new URL(url).hostname.replace(/^www\./, '') : null;
