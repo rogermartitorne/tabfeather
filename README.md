@@ -4,9 +4,10 @@
 
 # tabfeather
 
-**Four featherweight extensions for a calmer browser. Under 60 KB of code in total.**
+**Find out which YouTubers get your week.**
 
-Know where your time goes, quiet YouTube down, turn up a video, and tidy your tabs.
+Time log adds up your time on every site and every YouTube channel, and keeps it all in your browser.<br>
+It comes with three more featherweight extensions for a calmer browser.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-257de0)](LICENSE)
 ![Manifest V3](https://img.shields.io/badge/manifest-V3-257de0)
@@ -16,14 +17,14 @@ Know where your time goes, quiet YouTube down, turn up a video, and tidy your ta
 [**Download**](https://github.com/rogermartitorne/tabfeather/archive/refs/heads/main.zip) · [**How to install**](#get-started)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.png">
-  <img src="docs/hero-light.png" width="720" alt="The weekly report of Time log, next to the panels of YouTube clean and Volume + PiP">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/demo-dark.gif">
+  <img src="docs/demo-light.gif" width="620" alt="Animation: three videos of 12, 25 and 18 minutes from one channel, then the Time log report, where that day shows 55 minutes for the channel">
 </picture>
 
 </div>
 
 I made these for my own daily browsing. Each one does one job, stays out of the way, and works
-without the others. Take one or take all four.
+without the others. Take one or take all four: together they are under 60 KB of code.
 
 | | | |
 |:-:|---|---|
@@ -31,6 +32,13 @@ without the others. Take one or take all four.
 | <img src="youtube-clean/icons/128.png" width="40" alt=""> | [**YouTube clean**](#youtube-clean) | YouTube without Shorts, games, suggestions and promos |
 | <img src="volume-pip/icons/128.png" width="40" alt=""> | [**Volume + PiP**](#volume--pip) | Any tab at up to 500% volume, and its video in a floating window |
 | <img src="tab-tidy/icons/128.png" width="40" alt=""> | [**Tab tidy**](#tab-tidy) | One click closes duplicate tabs and groups the rest |
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.png">
+  <img src="docs/hero-light.png" width="720" alt="The weekly report of Time log, next to the panels of YouTube clean and Volume + PiP">
+</picture>
+</div>
 
 ## Light
 
@@ -149,7 +157,7 @@ floating window. Go up slowly: loud settings can distort the sound and hurt your
 Only tabs with exactly the same address count as duplicates. Pinned tabs, tabs playing sound and groups you
 made yourself are left alone.
 
-<div align="center"><sub>Screenshots use sample data. The Tab tidy picture is an illustration.</sub></div>
+<div align="center"><sub>Screenshots and the animation use sample data. The video cards and the Tab tidy picture are illustrations.</sub></div>
 
 ## How it works
 
