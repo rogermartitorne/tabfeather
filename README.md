@@ -14,7 +14,7 @@ It comes with three more featherweight extensions for a calmer browser.
 ![No dependencies](https://img.shields.io/badge/dependencies-0-257de0)
 ![For Brave, Chrome and other Chromium browsers](https://img.shields.io/badge/for-Brave%20%7C%20Chrome%20%7C%20Chromium-257de0)
 
-[**Download**](https://github.com/rogermartitorne/tabfeather/archive/refs/heads/main.zip) · [**How to install**](#get-started)
+[**Download**](#pick-yours) · [**How to install**](#get-started)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/demo-dark.gif">
@@ -26,12 +26,14 @@ It comes with three more featherweight extensions for a calmer browser.
 I made these for my own daily browsing. Each one does one job, stays out of the way, and works
 without the others. Take one or take all four: together they are under 60 KB of code.
 
-| | | |
-|:-:|---|---|
-| <img src="time-log/icons/128.png" width="40" alt=""> | [**Time log**](#time-log) | Time on every site and every YouTube channel, with limits if you want them |
-| <img src="youtube-clean/icons/128.png" width="40" alt=""> | [**YouTube clean**](#youtube-clean) | YouTube without Shorts, games, suggestions and promos |
-| <img src="volume-pip/icons/128.png" width="40" alt=""> | [**Volume + PiP**](#volume--pip) | Any tab at up to 500% volume, and its video in a floating window |
-| <img src="tab-tidy/icons/128.png" width="40" alt=""> | [**Tab tidy**](#tab-tidy) | One click closes duplicate tabs and groups the rest |
+## Pick yours
+
+| | | | |
+|:-:|---|---|:-:|
+| <img src="time-log/icons/128.png" width="40" alt=""> | [**Time log**](#time-log) | Time on every site and every YouTube channel, with limits if you want them | [![Download Time log](https://img.shields.io/badge/Download-257de0?style=for-the-badge)](https://github.com/rogermartitorne/tabfeather/releases/latest/download/time-log.zip) |
+| <img src="youtube-clean/icons/128.png" width="40" alt=""> | [**YouTube clean**](#youtube-clean) | YouTube without Shorts, games, suggestions and promos | [![Download YouTube clean](https://img.shields.io/badge/Download-257de0?style=for-the-badge)](https://github.com/rogermartitorne/tabfeather/releases/latest/download/youtube-clean.zip) |
+| <img src="volume-pip/icons/128.png" width="40" alt=""> | [**Volume + PiP**](#volume--pip) | Any tab at up to 500% volume, and its video in a floating window | [![Download Volume + PiP](https://img.shields.io/badge/Download-257de0?style=for-the-badge)](https://github.com/rogermartitorne/tabfeather/releases/latest/download/volume-pip.zip) |
+| <img src="tab-tidy/icons/128.png" width="40" alt=""> | [**Tab tidy**](#tab-tidy) | One click closes duplicate tabs and groups the rest | [![Download Tab tidy](https://img.shields.io/badge/Download-257de0?style=for-the-badge)](https://github.com/rogermartitorne/tabfeather/releases/latest/download/tab-tidy.zip) |
 
 <div align="center">
 <picture>
@@ -50,7 +52,7 @@ without the others. Take one or take all four: together they are under 60 KB of 
 | **Tab tidy** | 2 KB | only when you click it |
 
 Plain JavaScript and CSS. No framework, no build step, no dependencies: the code you read here is the
-code that runs.
+code that runs. The downloads only add a fixed ID, so that updates keep your data.
 
 ## Private
 
@@ -73,14 +75,27 @@ code that runs.
 
 ## Get started
 
-1. [Download the ZIP](https://github.com/rogermartitorne/tabfeather/archive/refs/heads/main.zip)
-   and unzip it where you want to keep it. The browser runs the extensions from that folder.
+1. [Download](#pick-yours) the extensions you want. Don't unzip them.
 2. Open `brave://extensions` or `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and choose the folder of one extension, such as `time-log`. Repeat for each
-   one you want.
+3. Drag each ZIP onto that page.
 4. Refresh any YouTube tabs that are already open.
 
+**To update,** download the new ZIP and drag it onto the page again. Don't remove Time log first: that
+deletes its history.
+
 Tested with Brave. Time log needs Chromium 120 or later, the others 116.
+
+<details>
+<summary>Dragging doesn't work, or you want to run it from a folder</summary>
+
+Unzip the download, or clone this repository, and keep the folder: the browser runs the extension from
+there. Then click **Load unpacked** on the extensions page and choose the folder with `manifest.json`
+in it.
+
+A copy loaded from this repository counts as a different extension from the download, with its own
+data. Use one or the other.
+
+</details>
 
 ## Time log
 
